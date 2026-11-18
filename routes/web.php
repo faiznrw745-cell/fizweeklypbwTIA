@@ -1,13 +1,12 @@
 <?php
 
 use App\Http\Controllers\BeritaController;
-use App\Models\Berita;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Arr;
 
 Route::get('/', function () {
     return view('home', [
-        'title' => 'Home'
+        'title' => 'Home',
     ]);
 });
 
@@ -17,20 +16,22 @@ Route::get('/profile', function () {
         'name' => 'Faiz Abdan Nirwana',
         'nim' => '13242520018',
         'prodi' => 'Teknologi Informasi',
-        'gambar' => 'images.jpg'
+        'gambar' => 'images.jpg',
     ]);
 });
 
 Route::get('/contact', function () {
     return view('contact', [
-        'title' => 'Contact'
+        'title' => 'Contact',
     ]);
 });
 
+// Routing Berita
 Route::get('/berita', [BeritaController::class, 'tampilberita']);
 
-// Routing untuk handling 1 berita tunggal
+// Routing Detail Berita
 Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 
-
-    
+// Routing Data Mahasiswa
+Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])
+    ->name('datamahasiswa');

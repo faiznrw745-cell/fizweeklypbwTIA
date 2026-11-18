@@ -14,23 +14,28 @@ class MahasiswaSeeder extends Seeder
     {
         $mahasiswas = [
             [
-                'Nama' => 'Fizi',
+                'Nama' => 'Faza',
                 'NIM' => 1234567890,
                 'Prodi' => 'Teknik Informatika',
-                'email' => 'fizi@example.com',
+                'email' => 'faza@example.com',
                 'NoHP' => '08123456789',
-                'Foto' => 'images/fiz.jpg',
+                'Foto' => 'images/faza.jpg',
             ],
             [
-                'Nama' => 'Ihsan',
+                'Nama' => 'Isan',
                 'NIM' => 1234555890,
                 'Prodi' => 'Teknik Informatika',
-                'email' => 'ihsan@example.com',
+                'email' => 'isan@example.com',
                 'NoHP' => '08123456780',
-                'Foto' => 'images/ihsan.jpg',
+                'Foto' => 'images/isan.jpg',
             ],
         ];
 
-         
+        foreach ($mahasiswas as $mahasiswa) {
+            Mahasiswa::query()->updateOrCreate(
+                ['NIM' => $mahasiswa['NIM']],
+                $mahasiswa,
+            );
+        }
     }
 }

@@ -43,3 +43,14 @@ Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])
 
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])
     ->name('insertmahasiswa');
+
+Route::get('/tampildata/{mahasiswa}', [MahasiswaController::class, 'getmahasiswa'])
+    ->name('tampildata');
+// update
+Route::put('/editmahasiswa/{mahasiswa}', [MahasiswaController::class, 'editmahasiswa'])
+    ->name('editmahasiswa');
+
+//delete
+Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])
+    ->name('deletedata');
+

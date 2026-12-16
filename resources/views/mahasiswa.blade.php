@@ -36,8 +36,11 @@
         <img src="{{ asset($data->Foto) }}" alt="Foto {{ $data->Nama }}" width="60" height="60" class="object-fit-cover">
       </td>
       <td>
-        <button class="btn btn-primary">Edit</button>
-        <button class="btn btn-danger">Delete</button>
+        <a href="{{ route('tampildata', $data) }}" class="btn btn-primary">Edit</a>
+        <a href="{{ route('deletedata', $data->id) }}"
+           class="btn btn-danger"
+           data-confirm="Data {{ $data->Nama }} akan dihapus permanen, apakah anda yakin?"
+           onclick="return confirm(this.dataset.confirm)">Hapus</a>
       </td>
     </tr>
     @endforeach

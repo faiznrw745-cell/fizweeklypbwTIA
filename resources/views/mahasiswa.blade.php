@@ -9,6 +9,16 @@
                 {{ session('success') }}
             </div>
         @endif
+        <form action="{{ route('mahasiswa') }}" method="GET" class="mb-3">
+          <div class="input-group mt-4">
+            <input type="text" name="search" class="form-control" placeholder="Cari NIM/Nama ..." value="{{ request('search') }}">
+            <button type="submit" class="btn btn-primary">Cari</button>
+            @if(request('search'))
+                <a href="{{ route('mahasiswa') }}" class="btn btn-secondary">Reset</a>
+            @endif
+
+          </div>
+        </form>
         <table class="table">
   <thead>
     <tr>
@@ -26,7 +36,7 @@
   <tbody>
     @foreach ($datas as $data)
     <tr>
-      <th scope="row">{{ $loop->iteration }}</th>
+      <th scope="row">{{$datas->firstItem() + $loop->index }}</th>
       <td>{{ $data->Nama }}</td>
       <td>{{ $data->NIM }}</td>
       <td>{{ $data->Prodi }}</td>
@@ -46,6 +56,7 @@
     @endforeach
   </tbody>
         </table>
+        {{ $datas->links() }}
     
     </div>
 @endsection

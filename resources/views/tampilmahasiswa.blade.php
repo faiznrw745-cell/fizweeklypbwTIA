@@ -18,7 +18,7 @@
                         </ul>
                     </div>
                 @endif
-                <form action="/editmahasiswa/{{ $data->id }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('editmahasiswa', $data) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="mb-3">
@@ -42,8 +42,9 @@
                         <input type="email" class="form-control" id="email" name="email" required value="{{ old('email', $data->email) }}">
                     </div>
                     <div class="mb-3">
-                        <label for="foto" class="form-label">Foto</label>
-                        <input type="text" class="form-control" id="foto" name="Foto" required value="{{ old('Foto', $data->Foto) }}">
+                        <label for="foto" class="form-label">Foto Baru</label>
+                        <input type="file" accept="image/*" name="foto" class="form-control" id="foto" aria-describedby="foto-help">
+                        <div id="foto-help" class="form-text">Kosongkan jika ingin tetap memakai foto saat ini.</div>
                     </div>
                     <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                     <a href="{{ route('mahasiswa') }}" class="btn btn-secondary">Batal</a>
